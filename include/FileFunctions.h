@@ -4,6 +4,10 @@
 #include <stdio.h>
 #include <stdbool.h>
 #include <stdlib.h>
+#include <time.h>
+#include <string.h>
+
+#include "t_colors.h"
 
 #ifdef __WIN32
     #define CLEAR_SCREEN system("cls");
@@ -16,6 +20,9 @@
     #include <pthread.h>
 #endif
 
+#define PRODUCTS "Products.dat"
+#define SALES "Sales.dat"
+#define JUMP printf("\n");
 typedef enum _auto_increment{
     AutoIncrement,
     NotAutoIncrement
@@ -54,45 +61,102 @@ bool fileExists(char *name);
 void SP_PRODUCTS();
 void SP_SALES();
 
-void init() {
-    if (fileExists("Products.dat") == false)
-    {
-        printf("FILE \"Products.dat\" not exists...\n");
-        printf("Stored Procedure: Creating file...\n");
+void initFILES() {
+
+    /* Products */
+    if (fileExists("Products.dat") == false) {
+        printf(RED"FILE \"Products.dat\" not exists...\n" NORMAL);
+        printf(CYAN "Stored Procedure: Creating file...\n" NORMAL);
         createFILE("Products.dat");
     }
     else
-    {
-        printf("all good... products.dat exists..\n");
-    }
+        printf(GREEN "all good... products.dat exists..\n" NORMAL);
 
-    if (fileExists("Sales.dat") == false)
-    {
-        printf("FILE \"Sales.dat\" not exists...\n");
-        printf("Stored Procedure: Creating file...\n");
+
+    /* Sales */
+    if (fileExists("Sales.dat") == false) {
+        printf(RED "FILE \"Sales.dat\" not exists...\n" NORMAL);
+        printf(CYAN "Stored Procedure: Creating file...\n" NORMAL);
         createFILE("Sales.dat");
     }
     else
-    {
-        printf("all good... sales.dat exists..\n");
-    }
+        printf(GREEN "all good... sales.dat exists..\n\n" NORMAL);
+
 }
 
-
+/*
 void createFILE(char *string) {
+
+    clock_t start, end;
+    double time;
 
     FILE *file = fopen(string, "wb");
     Product empty_product = {0};
 
     if (file == NULL)
-        printf("Imposible create the file...\n");
+        printf(RED "Imposible create the file...\n" NORMAL);
     else 
     {
+        start = clock(); 
         for (int i = 0; i < 150; i++)
             fwrite(&empty_product, sizeof(Product), 1, file);
 
         fclose(file);
+        end = clock(); 
+
+        time = (double)(end - start)/CLOCKS_PER_SEC;
+        printf(WHITE "PROCESS FIANLIZED WITH %.4f secs\n" NORMAL);
     }
+}
+*/
+
+void createFILE(char *string) {
+
+    clock_t start, end;
+    double time;
+
+    if (strcmp(string, PRODUCTS) == 0)
+    {
+        FILE *productsFile = fopen(string, "wb");
+        Product empty_product = {0};
+
+        if (productsFile == NULL)
+            printf(RED "Imposible create the file...\n" NORMAL);
+        else 
+        {
+            start = clock(); 
+            for (int i = 0; i < 150; i++)
+                fwrite(&empty_product, sizeof(Product), 1, productsFile);
+
+            fclose(productsFile);
+            end = clock(); 
+
+            time = (double)(end - start)/CLOCKS_PER_SEC;
+            printf(WHITE "PROCESS FIANLIZED WITH %.4f secs\n\n" NORMAL, time);
+        }
+    }
+    else if (strcmp(string, SALES) == 0)
+    {
+        FILE *salesFile = fopen(string, "wb");
+        Sale emptySale = {0};
+
+        if (salesFile == NULL)
+            printf(RED "Imposible create the file...\n" NORMAL);
+        else 
+        {
+            start = clock(); 
+            for (int i = 0; i < 150; i++)
+                fwrite(&emptySale, sizeof(Sale), 1, salesFile);
+
+            fclose(salesFile);
+            end = clock(); 
+
+            time = (double)(end - start)/CLOCKS_PER_SEC;
+            printf(WHITE "PROCESS FIANLIZED WITH %.4f secs\n\n" NORMAL, time);
+        }
+    }
+    else
+        printf(RED "Prohibited file... does not match in the DB...\n" NORMAL);
 }
 
 
@@ -108,6 +172,22 @@ bool fileExists(char *name) {
     fclose(file);
 
     return flag;
+}
+
+
+void insertInProducts() {
+
+    Product productInserted;
+    char name[50];
+    double price;
+
+    printf("Type the name of the product: ");
+    printf("\ntype the price of the product: ");
+    printf("\ntype the number of existence: ");
+    printf("\ntype 1 if is active, 0 if not: ");
+
+    JUMP
+    
 }
 
 
