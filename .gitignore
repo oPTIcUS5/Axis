@@ -1,2 +1,6 @@
 output/
 .DS_Store
+build/
+*.o/
+*.exe/
+.vscode/
