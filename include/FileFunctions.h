@@ -23,6 +23,7 @@
 #define PRODUCTS "Products.dat"
 #define SALES "Sales.dat"
 #define JUMP printf("\n");
+
 typedef enum _auto_increment{
     AutoIncrement,
     NotAutoIncrement
