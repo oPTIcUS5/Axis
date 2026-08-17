@@ -3,25 +3,25 @@
 #include "FileFunctions.h"
 #include "StartingFunctions.h"
 #include "t_colors.h"
+#include "Settings.h"
 
 #define JUMP printf("\n");
 
 int main() {
 
+    char dir[1024];
+    int option;
+
     initilizeProgram();
     initFILES();
     JUMP
 
-    printf("HOLA DESDE MAIN\n");
-    int option;
-
+    getcwd(dir, sizeof(dir));
+    printf("Actual dir: %s\n", dir);
+    
     do
     {
-        printf("===Menu===\n");
-        printf("1. register a product\n");
-        printf("2. register a sale\n");
-        printf("3. summary sales of the day (SP)\n");
-        printf("4. exit\n");
+        menuMain();
         scanf("%d", &option);
 
         if (option > 4 || option < 1)
@@ -37,19 +37,21 @@ int main() {
                 insertInProducts();
                 break;
             
+            case 2:
+                printf("option 2\n");
+                break;
+            
+            case 3:
+                printf("option 3\n");
+                break;
+            
             default:
                 break;
         }
 
         do
         {
-            printf("===Menu===\n");
-            printf("1. register a product\n");
-            printf("2. register a sale\n");
-            printf("3. summary sales of the day (SP)\n");
-            printf("4. exit\n");
-            scanf("%d", &option);
-
+            menuMain();
             if (option > 4 || option < 1)
                 printf(RED "ERROR: Incorrect answer...\n" NORMAL);
         }while (option > 4 || option < 1);
