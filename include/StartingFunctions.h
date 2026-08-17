@@ -50,7 +50,7 @@ void shuttingDownProgram() {
     printf(GREEN "Heap %9s\n", "-> EMPTY");
     sleep(1);
     printf(GREEN "STACK %9s\n" NORMAL, "-> Clean");
-    sleep(2);
+    sleep(1);
 }
 
 #endif 
