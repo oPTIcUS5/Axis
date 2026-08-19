@@ -84,11 +84,11 @@ void displayList(LinkedList *list) {
     switch (list->size)
     {
     case 1:
-            printf("%s -> null\n", list->head->product.productName);
+            printf(CYAN "%s -> null\n" NORMAL, list->head->product.productName);
         break;
 
     case 2:
-        printf("%s -> %s -> null\n", list->head->product.productName, list->head->next->product.productName);
+        printf(CYAN "%s -> %s -> null\n" NORMAL, list->head->product.productName, list->head->next->product.productName);
         break;
     
     default:
@@ -96,10 +96,10 @@ void displayList(LinkedList *list) {
             auxiliar = list->head;
 
             while (auxiliar != NULL) {
-                printf("%s -> ", auxiliar->product.productName);
+                printf(CYAN "%s -> ", auxiliar->product.productName);
                 auxiliar = auxiliar->next;
             }
-            printf("null\n");
+            printf("null\n" NORMAL);
             
         }
         break;
