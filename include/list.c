@@ -43,9 +43,66 @@ void push_front(LinkedList *list, Product product) {
         list->head = new;
     }
 
+    list->size++;
+
     printf("inserted product with id: %d name %s at the head\n", product.idProduct, product.productName);
 }
 
 void push_back(LinkedList *list, Product product) {
-    // code
+
+    Node *new = createNode(product);
+    Node *auxiliar = NULL;
+    
+    if (list->size == 0) {
+        list->head = new;
+        list->tail = new;
+    }
+    else if (list->size == 1) {
+        list->tail = NULL; /* disconnect the tail node from the head*/
+        
+        new->prev = list->head;
+        new->next = NULL;
+
+        list->tail = new;
+    }
+    else {
+        new->prev = list->tail;
+        new->next = NULL;
+
+        list->tail = new;
+    }
+
+    list->size++;
+
+    printf("inserted product with id: %d name %s at the tail list\n", product.idProduct, product.productName);
+}
+
+void displayList(LinkedList *list) {
+
+    Node *auxiliar = NULL;
+
+    switch (list->size)
+    {
+    case 1:
+            printf("%s -> null\n", list->head->product.productName);
+        break;
+
+    case 2:
+        printf("%s -> %s -> null\n", list->head->product.productName, list->head->next->product.productName);
+        break;
+    
+    default:
+        {
+            auxiliar = list->head;
+
+            while (auxiliar != NULL) {
+                printf("%s -> ", auxiliar->product.productName);
+                auxiliar = auxiliar->next;
+            }
+            printf("null\n");
+            
+        }
+        break;
+    }
+    
 }
