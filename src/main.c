@@ -52,6 +52,7 @@ int main() {
         do
         {
             menuMain();
+            scanf("%d", &option);
             if (option > 4 || option < 1)
                 printf(RED "ERROR: Incorrect answer...\n" NORMAL);
         }while (option > 4 || option < 1);
