@@ -12,6 +12,7 @@ typedef struct Node {
 typedef struct LinkedList{
     Node *head;
     Node *tail;
+    int size;
 }LinkedList;
 
 Node *createNode(Product product);
