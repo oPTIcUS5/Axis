@@ -4,7 +4,7 @@
 
 ---
 
-# Explicacion de los comandos para el makefie
+# Explicacion de los comandos para makefile
 - make run:
 Para compilar y correr
 
