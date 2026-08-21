@@ -11,6 +11,7 @@
 
 int main() {
 
+    /*
     LinkedList *list1 = createLinkedList();
     LinkedList *list2 = createLinkedList();
     Product producto1, producto2, producto3;
@@ -47,10 +48,9 @@ int main() {
     printf("[%p]... [%p] head -> tail\n", (void*)list1->head, (void*)list1->tail);
     printf(WHITE "LIST: \n" NORMAL);
     displayList(list1);
+    */
 
     JUMP
-
-    /*
     char dir[1024];
     int option;
 
@@ -113,8 +113,6 @@ int main() {
     CLEAR
 
     JUMP
-    shutDownSystem();
-    */
 
     return 0;
 }
