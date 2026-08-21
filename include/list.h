@@ -101,7 +101,6 @@ void push_front(LinkedList *list, Product product) {
 void push_back(LinkedList *list, Product product) {
 
     Node *new = createNode(product);
-    Node *auxiliar = NULL;
     
     if (list->size == 0) {
         list->head = new;
