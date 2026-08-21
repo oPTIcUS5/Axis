@@ -179,13 +179,43 @@ bool fileExists(char *name) {
 void insertInProducts() {
 
     Product productInserted;
-    char name[50];
-    double price;
+    char name[100];
+    int temporalBOOL;
+    bool isActive;
 
-    printf("Type the name of the product: ");
-    printf("\ntype the price of the product: ");
-    printf("\ntype the number of existence: ");
-    printf("\ntype 1 if is active, 0 if not: ");
+    while (true)
+    {
+        printf("Type the name of the product: ");
+
+        fgets(name, sizeof(name), stdin);
+        name[strcspn(name, "\n")] = '\0';
+
+        if (strcmp(name, "-q") == 0)
+            break;
+        else
+        {
+            strcpy(productInserted.productName, name);
+
+            printf("\ntype the price of the product: ");
+            scanf("%lf", &productInserted.priceProduct);
+            while (getchar() != '\n' && getchar() != EOF);
+
+            printf("\ntype the number of existence: ");
+            scanf("%d",&productInserted.existence);
+            while (getchar() != '\n' && getchar() != EOF);
+
+            printf("\ntype 1 if is active, 0 if not: ");
+            scanf("%d", &temporalBOOL);
+            while (getchar() != '\n' && getchar() != EOF);
+
+            isActive = temporalBOOL;
+            productInserted.active = isActive;
+
+            printf("%s\n", productInserted.productName);
+            printf("%lf\n", productInserted.priceProduct);
+            printf("%d\n", productInserted.existence);
+        }
+    }   
 
     JUMP
     
