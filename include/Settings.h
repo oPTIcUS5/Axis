@@ -3,6 +3,7 @@
 
 #include <stdio.h>
 #include <stdbool.h>
+
 #include "t_colors.h"
 
 #ifdef __WIN32
@@ -26,6 +27,7 @@ Functions to apply preferences to the program Axis
 */
 
 void menuMain();
+void menuSELECT();
 void redirectDir();
 void popUpSettings();
 void writeSettings();
@@ -35,7 +37,7 @@ void menuMain() {
     printf("===Menu===\n");
     printf("1. register a product\n");
     printf("2. register a sale\n");
-    printf("3. summary sales of the day (SP)\n");
+    printf("3. SELECT TABLE...\n");
     printf("4. exit\n");
 }
 
@@ -44,7 +46,7 @@ void redirectDir() {
     char dir[1024];
 
     getcwd(dir, sizeof(dir));
-    printf(YELLOW "Actual dir: %s\n" NORMAL, dir);
+    printf(YELLOW "CURRENT DIR: %s\n" NORMAL, dir);
 }
 
 #endif
