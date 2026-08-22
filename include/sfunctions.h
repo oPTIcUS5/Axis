@@ -6,12 +6,9 @@
 #include <unistd.h>
 #include "t_colors.h"
 
-
-
 void displayHeader();
 void startSystem();
 void shutDownSystem();
-
 
 void displayHeader() {
     printf("\033[2J\033[H");
