@@ -31,7 +31,7 @@ typedef struct LinkedList LinkedList;
 void createFILE(char *string);
 void writeInProductsFile(LinkedList *list, FILE *products);
 void insertIntoFILE(FILE *file);
-void readFILE(FILE *file);
+void readFILE(const char *str);
 
 
 /* TRIGGERS */
@@ -166,7 +166,7 @@ void writeInProductsFile(LinkedList *list, FILE *products) {
         current = list->head;
         while (current != NULL)
         {
-            fwrite(&list->head->product, sizeof(Product), 1, products);
+            fwrite(&current->product, sizeof(Product), 1, products);
 
             ++nodes;
             current = current->next;
@@ -237,6 +237,42 @@ void insertInProducts(LinkedList *list) {
 
     writeInProductsFile(list, products);
     fclose(products);
+}
+
+void readFILE(const char *str) {
+
+    Product product;
+    Sale sale;
+    FILE *file;
+
+    if (strcmp(str, PRODUCTS) == 0) 
+    {
+        file = fopen(PRODUCTS, "rb");
+
+        printf("TABLE: PRODUCTS\n");
+        printf("-------------------------------------------------------------------------------------------\n");
+        printf("|%-5s|%-40s|%-15s|%-15s|%-10s|\n", "ID", "NAME", "PRICE", "EXISTENCE", "ACTIVE");
+        printf("-------------------------------------------------------------------------------------------\n");
+
+        while (fread(&product, sizeof(Product), 1, file) == 1)
+        {
+            if (product.idProduct != 0) 
+            {
+                printf("|%-5d", product.idProduct);
+                printf("|%-40s", product.productName);
+                printf("|%-15.2f", product.priceProduct);
+                printf("|%-15d", product.existence);
+                printf("|%-10d|\n", product.active);
+            }
+        }
+        JUMP
+        
+        fclose(file);
+    }
+    else
+    {
+        printf("other file...\n");
+    }
 }
 
 
