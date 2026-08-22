@@ -51,8 +51,6 @@ int main() {
     displayList(list1);
     */
 
-    JUMP
-    char dir[1024];
     int option;
 
     usleep(500000);
@@ -66,9 +64,9 @@ int main() {
 
     JUMP
 
-    getcwd(dir, sizeof(dir));
-    printf("Actual dir: %s\n", dir);
+    redirectDir();
     LinkedList *productsList = createLinkedList();
+    JUMP
     
     do
     {
@@ -96,22 +94,21 @@ int main() {
                 break;
             
             case 3:
-                printf("option 3\n");
-                break;
-            
-            default:
-                break;
+                readFILE("Products.dat");
+                break;;
         }
-
         do
         {
             menuMain();
             scanf("%d", &option);
+            getchar();
+
+            displayHeader();
+
             if (option > 4 || option < 1)
                 printf(RED "ERROR: Incorrect answer...\n" NORMAL);
         }while (option > 4 || option < 1);
     }
-
     JUMP
 
     return 0;
