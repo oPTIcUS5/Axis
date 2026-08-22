@@ -1,10 +1,11 @@
 #include <stdio.h>
 #include <stdbool.h>
+#include "models.h"
 #include "sfunctions.h"
-#include "FileFunctions.h"
 #include "t_colors.h"
 #include "Settings.h"
 #include "list.h"
+#include "filestream.h"
 
 #define JUMP printf("\n");
 #define CLEAR system("clear");
@@ -67,7 +68,7 @@ int main() {
 
     getcwd(dir, sizeof(dir));
     printf("Actual dir: %s\n", dir);
-
+    LinkedList *productsList = createLinkedList();
     
     do
     {
@@ -80,14 +81,14 @@ int main() {
         if (option > 4 || option < 1)
             printf(RED "ERROR: Incorrect answer...\n" NORMAL);
     }while (option > 4 || option < 1);
-    
+    CLEAR
 
     while (option != 4)
     {
         switch (option)
         {
             case 1:
-                insertInProducts();
+                insertInProducts(productsList);
                 break;
             
             case 2:
@@ -110,7 +111,6 @@ int main() {
                 printf(RED "ERROR: Incorrect answer...\n" NORMAL);
         }while (option > 4 || option < 1);
     }
-    CLEAR
 
     JUMP
 
