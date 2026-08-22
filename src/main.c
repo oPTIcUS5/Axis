@@ -7,8 +7,13 @@
 #include "list.h"
 #include "filestream.h"
 
+#ifdef __WIN32
+    #define CLEAR system("cls");
+#else
+    #define CLEAR system("clear");
+#endif
+
 #define JUMP printf("\n");
-#define CLEAR system("clear");
 
 int main() {
 
