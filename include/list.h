@@ -1,7 +1,10 @@
 #ifndef LIST_H
 #define LIST_H
 
-#include "FileFunctions.h"
+#define JUMP printf("\n");
+
+#include "models.h"
+#include <stdlib.h>
 #include "unistd.h"
 
 typedef struct Node {
@@ -25,14 +28,10 @@ void push_front(LinkedList *list, Product product);
 void push_back(LinkedList *list, Product product);
 void displayList(LinkedList *list);
 
-/*
 void delete_front(LinkedList *list);
 void delete_back(LinkedList *list);
 
 void freeLinkedList(LinkedList list);
-*/
-
-
 
 
 Node *createNode(Product product) {
@@ -128,7 +127,7 @@ void push_back(LinkedList *list, Product product) {
 
     list->size++;
 
-    printf("inserted product with id: %d name %s at the tail list\n", product.idProduct, product.productName);
+    printf(WHITE "inserted product with id: %d name %s at the tail list\n"NORMAL, product.idProduct, product.productName);
 }
 
 void displayList(LinkedList *list) {
@@ -138,11 +137,13 @@ void displayList(LinkedList *list) {
     switch (list->size)
     {
         case 1:
-                printf(CYAN "%d -> null\n" NORMAL, list->head->product.idProduct);
+                printf(CYAN "%s -> null\n" NORMAL, list->head->product.productName);
             break;
 
         case 2:
-            printf(CYAN "%d -> %d -> null\n" NORMAL, list->head->product.idProduct, list->head->next->product.idProduct);
+        {
+            printf(CYAN "%s -> %s -> null\n" NORMAL, list->head->product.productName, list->head->next->product.productName);
+        }
             break;
         
         default:
@@ -150,7 +151,7 @@ void displayList(LinkedList *list) {
                 auxiliar = list->head;
 
                 while (auxiliar != NULL) {
-                    printf(CYAN "%d -> ", auxiliar->product.idProduct);
+                    printf(CYAN "%s -> ", auxiliar->product.productName);
                     auxiliar = auxiliar->next;
                 }
                 printf("null\n" NORMAL);
