@@ -184,7 +184,9 @@ void writeInProductsFile(LinkedList *list, FILE *products) {
 void insertInSales(LinkedList *sales) {
 
     FILE *sales = fopen(SALES, "wb+");
+    FILE *auxiliarProducts;
     Sale saleInserted;
+    Product auxiliarProduct;
     
     printf("Type -1 to exit...\n");
     printf("press Enter to continue...");
@@ -205,6 +207,20 @@ void insertInSales(LinkedList *sales) {
             printf("type the id of the product saled: ");
             scanf("%d", &saleInserted.idProduct);
 
+            printf("type the quantity of the product: ");
+            scanf("%d", &saleInserted.quantity);
+
+            auxiliarProducts = fopen(PRODUCTS, "rb");
+
+            while (fread(&auxiliarProduct, sizeof(Product), 1, auxiliarProducts) == 1)
+            {
+                if (auxiliarProduct.idProduct == saleInserted.idProduct)
+                {
+                    saleInserted.total = saleInserted.quantity * auxiliarProduct.priceProduct;
+                }
+            }
+            
+            push_back(sales, );
         }
         
     }
