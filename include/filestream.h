@@ -186,10 +186,28 @@ void insertInSales(LinkedList *sales) {
     FILE *sales = fopen(SALES, "wb+");
     Sale saleInserted;
     
-    printf("Type -q to exit...\n");
+    printf("Type -1 to exit...\n");
     printf("press Enter to continue...");
     getchar();
     CLEAR_SCREEN
+
+    while (true)
+    {
+        printf("Type the id of the sale: ");
+        scanf("%d", &saleInserted.idVenta);
+
+        if (saleInserted.idVenta == -1)
+        {
+            break;
+        }
+        else
+        {
+            printf("type the id of the product saled: ");
+            scanf("%d", &saleInserted.idProduct);
+
+        }
+        
+    }
     
 }
 
