@@ -181,6 +181,18 @@ void writeInProductsFile(LinkedList *list, FILE *products) {
     }
 }
 
+void insertInSales(LinkedList *sales) {
+
+    FILE *sales = fopen(SALES, "wb+");
+    Sale saleInserted;
+    
+    printf("Type -q to exit...\n");
+    printf("press Enter to continue...");
+    getchar();
+    CLEAR_SCREEN
+    
+}
+
 
 void insertInProducts(LinkedList *list) {
 
