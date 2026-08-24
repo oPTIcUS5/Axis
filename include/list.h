@@ -9,6 +9,7 @@
 
 typedef struct Node {
     Product product;
+    Sale sale;
     struct Node *prev;
     struct Node *next;
 }Node;
