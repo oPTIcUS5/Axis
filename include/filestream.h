@@ -23,15 +23,22 @@
 
 #define PRODUCTS "Products.dat"
 #define SALES "Sales.dat"
+#define IDS_FILE "IdCounter.dat";
 #define JUMP printf("\n");
 
 typedef struct LinkedList LinkedList;
+
+/* Start files */
+void initFILES();
+void INIT_AUTO_INCREMENT_FILE();
 
 /* CRUD */
 void createFILE(char *string);
 void writeInProductsFile(LinkedList *list, FILE *products);
 void insertIntoFILE(FILE *file);
 void readFILE(const char *str);
+
+int INCREMENT_IDS(const char *str);
 
 
 /* TRIGGERS */
@@ -42,6 +49,19 @@ bool fileExists(char *name);
 /* SP */
 void SP_PRODUCTS();
 void SP_SALES();
+
+void INIT_AUTO_INCREMENT_FILES() {
+
+    AUTO_INCREMENT counter = {0};
+    FILE *idCounts = fopen("IdCounter.dat", "wb");
+
+    fwrite(&counter, sizeof(AUTO_INCREMENT), 1, idCounts);
+}
+
+int INCREMENT_IDS(const char *str) {
+    
+    FILE *ids = fopen(str, "rb+");
+}
 
 void initFILES() {
 
@@ -181,7 +201,7 @@ void writeInProductsFile(LinkedList *list, FILE *products) {
     }
 }
 
-void insertInSales(LinkedList *sales) {
+void insertInSales(LinkedList *salesList) {
 
     FILE *sales = fopen(SALES, "wb+");
     FILE *auxiliarProducts;
@@ -220,7 +240,7 @@ void insertInSales(LinkedList *sales) {
                 }
             }
             
-            push_back(sales, );
+            // push_back(sales, );
         }
         
     }
