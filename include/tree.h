@@ -8,7 +8,7 @@
 #define JUMP printf("\n");
 
 typedef struct Node {
-    int id;
+    int key;
     long int offset;
 
     int height;
