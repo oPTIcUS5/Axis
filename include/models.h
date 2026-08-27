@@ -20,4 +20,8 @@ typedef struct _sale {
     char date[11];
 }Sale;
 
+typedef struct AUTO_INCREMENT {
+    int id;
+}AUTO_INCREMENT;
+
 #endif
