@@ -20,6 +20,17 @@ typedef struct _sale {
     char date[11];
 }Sale;
 
+
+typedef enum {
+    Type_PRODUCT,
+    Type_SALE
+}Types;
+
+typedef union {
+    Product producto;
+    Sale venta;
+}Data;
+
 typedef struct AUTO_INCREMENT {
     int id;
 }AUTO_INCREMENT;
