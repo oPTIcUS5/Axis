@@ -8,8 +8,8 @@
 #include "unistd.h"
 
 typedef struct Node {
-    Product product;
-    Sale sale;
+    Types tipo;
+    Data data;
     struct Node *prev;
     struct Node *next;
 }Node;
@@ -39,8 +39,8 @@ Node *createNode(Product product) {
 
     Node *new = (Node *)malloc(sizeof(Node));
 
-    new->product = product;
-
+    new->tipo = Type_PRODUCT;
+    new->data.producto = product;
     new->prev = NULL;
     new->next = NULL;
 
@@ -131,6 +131,7 @@ void push_back(LinkedList *list, Product product) {
     printf(WHITE "inserted product with id: %d name %s at the tail list\n"NORMAL, product.idProduct, product.productName);
 }
 
+/*
 void displayList(LinkedList *list) {
 
     Node *auxiliar = NULL;
@@ -161,6 +162,32 @@ void displayList(LinkedList *list) {
             break;
     }
     
+}
+*/
+
+void displayList(LinkedList *list) {
+
+    Node *current = list->head;
+
+    while (current != NULL)
+    {
+        switch (current->tipo)
+        {
+            case Type_PRODUCT:
+            {
+                printf("%s -> ", current->data.producto.productName);
+            }
+                break;
+            
+            case Type_SALE:
+                printf("%d, %d --> ", current->data.venta.idVenta, current->data.venta.idProduct);
+                break;
+            
+            default:
+                break;
+        }
+        current = current->next;
+    }
 }
 
 
