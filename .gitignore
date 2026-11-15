@@ -4,5 +4,6 @@ build/
 *.o/
 *.exe/
 .vscode/
+past_version/
 
 testings/
